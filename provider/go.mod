@@ -205,7 +205,7 @@ require (
 	github.com/stackitcloud/stackit-sdk-go/services/cdn v1.22.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/certificates v1.10.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/dns v0.26.0 // indirect
-	github.com/stackitcloud/stackit-sdk-go/services/dremio v0.7.0 // indirect
+	github.com/stackitcloud/stackit-sdk-go/services/dremio v0.8.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/edge v0.14.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/git v0.16.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/iaas v1.15.1 // indirect
@@ -233,12 +233,12 @@ require (
 	github.com/stackitcloud/stackit-sdk-go/services/serviceenablement v1.8.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/sfs v0.13.1 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/ske v1.22.0 // indirect
-	github.com/stackitcloud/stackit-sdk-go/services/sqlserverflex v1.19.0 // indirect
-	github.com/stackitcloud/stackit-sdk-go/services/telemetrylink v0.6.0 // indirect
+	github.com/stackitcloud/stackit-sdk-go/services/sqlserverflex v1.20.0 // indirect
+	github.com/stackitcloud/stackit-sdk-go/services/telemetrylink v0.7.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/telemetryrouter v0.6.1 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/valkey v0.4.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/vpn v0.15.3 // indirect
-	github.com/stackitcloud/terraform-provider-stackit v0.123.0 // indirect
+	github.com/stackitcloud/terraform-provider-stackit v0.124.0 // indirect
 	github.com/stretchr/objx v0.5.2 // indirect
 	github.com/teambition/rrule-go v1.8.2 // indirect
 	github.com/teekennedy/goldmark-markdown v0.3.0 // indirect
@@ -276,7 +276,7 @@ require (
 	golang.org/x/mod v0.42.0 // indirect
 	golang.org/x/net v0.59.0 // indirect
 	golang.org/x/oauth2 v0.36.0 // indirect
-	golang.org/x/sync v0.24.0 // indirect
+	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.48.0 // indirect
 	golang.org/x/term v0.46.0 // indirect
 	golang.org/x/text v0.42.0 // indirect

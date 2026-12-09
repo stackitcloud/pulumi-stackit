@@ -4,7 +4,7 @@ go 1.26.10
 
 require (
 	github.com/stackitcloud/pulumi-stackit/provider/pkg/version v0.0.6
-	github.com/stackitcloud/terraform-provider-stackit v0.123.0
+	github.com/stackitcloud/terraform-provider-stackit v0.124.0
 )
 
 require (
@@ -16,7 +16,7 @@ require (
 	github.com/stackitcloud/stackit-sdk-go/services/albwaf v0.13.5 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/automation v0.2.1 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/certificates v1.10.0 // indirect
-	github.com/stackitcloud/stackit-sdk-go/services/dremio v0.7.0 // indirect
+	github.com/stackitcloud/stackit-sdk-go/services/dremio v0.8.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/edge v0.14.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/intake v0.12.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/kms v1.14.0 // indirect
@@ -24,12 +24,14 @@ require (
 	github.com/stackitcloud/stackit-sdk-go/services/modelexperiments v0.3.2 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/scf v0.11.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/sfs v0.13.1 // indirect
-	github.com/stackitcloud/stackit-sdk-go/services/telemetrylink v0.6.0 // indirect
+	github.com/stackitcloud/stackit-sdk-go/services/telemetrylink v0.7.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/telemetryrouter v0.6.1 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/valkey v0.4.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/vpn v0.15.3 // indirect
-	golang.org/x/sync v0.24.0 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20260803160001-6ac0973c030d // indirect
+	github.com/stretchr/testify v1.12.1 // indirect
+	golang.org/x/sync v0.25.0 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc // indirect
+	google.golang.org/protobuf v1.36.12 // indirect
 )
 
 require (
@@ -69,7 +71,7 @@ require (
 	github.com/stackitcloud/stackit-sdk-go/services/serviceaccount v0.22.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/serviceenablement v1.8.0 // indirect
 	github.com/stackitcloud/stackit-sdk-go/services/ske v1.22.0 // indirect
-	github.com/stackitcloud/stackit-sdk-go/services/sqlserverflex v1.19.0 // indirect
+	github.com/stackitcloud/stackit-sdk-go/services/sqlserverflex v1.20.0 // indirect
 	github.com/teambition/rrule-go v1.8.2 // indirect
 	github.com/vmihailenco/msgpack/v5 v5.4.1 // indirect
 	github.com/vmihailenco/tagparser/v2 v2.0.0 // indirect
