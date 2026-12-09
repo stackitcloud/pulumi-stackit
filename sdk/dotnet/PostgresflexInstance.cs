@@ -25,6 +25,7 @@ namespace Pulumi.Stackit
         /// The Access Control List (ACL) for the PostgresFlex instance.
         /// </summary>
         [Output("acls")]
+        [Obsolete(@"acl is deprecated and will be removed after February 2027. Use instead `network.acl`.")]
         public Output<ImmutableArray<string>> Acls { get; private set; } = null!;
 
         /// <summary>
@@ -43,6 +44,7 @@ namespace Pulumi.Stackit
         public Output<Outputs.PostgresflexInstanceEncryption?> Encryption { get; private set; } = null!;
 
         [Output("flavor")]
+        [Obsolete(@"flavor is deprecated and will be removed after February 2027. Use instead `FlavorId`. You can list available flavors using the datasource `stackit.getPostgresflexFlavors`.")]
         public Output<Outputs.PostgresflexInstanceFlavor> Flavor { get; private set; } = null!;
 
         /// <summary>
@@ -85,6 +87,7 @@ namespace Pulumi.Stackit
         /// How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication. Can only be set together with `Flavor`
         /// </summary>
         [Output("replicas")]
+        [Obsolete(@"replicas is deprecated and will be removed after February 2027. Use instead `FlavorId` and choose a flavor with your wanted replica configuration. You can list available flavors using the datasource `stackit.getPostgresflexFlavors`.")]
         public Output<int> Replicas { get; private set; } = null!;
 
         /// <summary>
@@ -169,6 +172,7 @@ namespace Pulumi.Stackit
         public Input<Inputs.PostgresflexInstanceEncryptionArgs>? Encryption { get; set; }
 
         [Input("flavor")]
+        [Obsolete(@"flavor is deprecated and will be removed after February 2027. Use instead `FlavorId`. You can list available flavors using the datasource `stackit.getPostgresflexFlavors`.")]
         public Input<Inputs.PostgresflexInstanceFlavorArgs>? Flavor { get; set; }
 
         /// <summary>
@@ -205,6 +209,7 @@ namespace Pulumi.Stackit
         /// How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication. Can only be set together with `Flavor`
         /// </summary>
         [Input("replicas")]
+        [Obsolete(@"replicas is deprecated and will be removed after February 2027. Use instead `FlavorId` and choose a flavor with your wanted replica configuration. You can list available flavors using the datasource `stackit.getPostgresflexFlavors`.")]
         public Input<int>? Replicas { get; set; }
 
         /// <summary>
@@ -256,6 +261,7 @@ namespace Pulumi.Stackit
         public Input<Inputs.PostgresflexInstanceEncryptionGetArgs>? Encryption { get; set; }
 
         [Input("flavor")]
+        [Obsolete(@"flavor is deprecated and will be removed after February 2027. Use instead `FlavorId`. You can list available flavors using the datasource `stackit.getPostgresflexFlavors`.")]
         public Input<Inputs.PostgresflexInstanceFlavorGetArgs>? Flavor { get; set; }
 
         /// <summary>
@@ -298,6 +304,7 @@ namespace Pulumi.Stackit
         /// How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication. Can only be set together with `Flavor`
         /// </summary>
         [Input("replicas")]
+        [Obsolete(@"replicas is deprecated and will be removed after February 2027. Use instead `FlavorId` and choose a flavor with your wanted replica configuration. You can list available flavors using the datasource `stackit.getPostgresflexFlavors`.")]
         public Input<int>? Replicas { get; set; }
 
         /// <summary>

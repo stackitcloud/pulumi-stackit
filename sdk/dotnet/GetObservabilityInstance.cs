@@ -125,10 +125,12 @@ namespace Pulumi.Stackit
         /// <summary>
         /// Specifies an initial Grafana admin password.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated and will be removed on July 5, 2026. Use `GrafanaAdminEnabled` instead.")]
         public readonly string GrafanaInitialAdminPassword;
         /// <summary>
         /// Specifies an initial Grafana admin username.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated and will be removed on July 5, 2026. Use `GrafanaAdminEnabled` instead.")]
         public readonly string GrafanaInitialAdminUser;
         /// <summary>
         /// If true, anyone can access Grafana dashboards without logging in.
@@ -293,8 +295,12 @@ namespace Pulumi.Stackit
             AlertingUrl = alertingUrl;
             DashboardUrl = dashboardUrl;
             GrafanaAdminEnabled = grafanaAdminEnabled;
+#pragma warning disable CS0618
             GrafanaInitialAdminPassword = grafanaInitialAdminPassword;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             GrafanaInitialAdminUser = grafanaInitialAdminUser;
+#pragma warning restore CS0618
             GrafanaPublicReadAccess = grafanaPublicReadAccess;
             GrafanaUrl = grafanaUrl;
             Id = id;

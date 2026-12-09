@@ -26,7 +26,7 @@ class GetTelemetrylinkResult:
     """
     A collection of values returned by getTelemetrylink.
     """
-    def __init__(__self__, create_time=None, description=None, display_name=None, enabled=None, id=None, region=None, resource_id=None, resource_type=None, status=None, telemetry_router_id=None):
+    def __init__(__self__, create_time=None, description=None, display_name=None, enabled=None, id=None, labels=None, region=None, resource_id=None, resource_type=None, status=None, telemetry_router_id=None):
         if create_time and not isinstance(create_time, str):
             raise TypeError("Expected argument 'create_time' to be a str")
         pulumi.set(__self__, "create_time", create_time)
@@ -42,6 +42,9 @@ class GetTelemetrylinkResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if labels and not isinstance(labels, dict):
+            raise TypeError("Expected argument 'labels' to be a dict")
+        pulumi.set(__self__, "labels", labels)
         if region and not isinstance(region, str):
             raise TypeError("Expected argument 'region' to be a str")
         pulumi.set(__self__, "region", region)
@@ -100,6 +103,14 @@ class GetTelemetrylinkResult:
 
     @_builtins.property
     @pulumi.getter
+    def labels(self) -> Mapping[str, _builtins.str]:
+        """
+        Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+        """
+        return pulumi.get(self, "labels")
+
+    @_builtins.property
+    @pulumi.getter
     def region(self) -> Optional[_builtins.str]:
         """
         STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -151,6 +162,7 @@ class AwaitableGetTelemetrylinkResult(GetTelemetrylinkResult):
             display_name=self.display_name,
             enabled=self.enabled,
             id=self.id,
+            labels=self.labels,
             region=self.region,
             resource_id=self.resource_id,
             resource_type=self.resource_type,
@@ -185,6 +197,7 @@ def get_telemetrylink(region: Optional[_builtins.str] = None,
         display_name=pulumi.get(__ret__, 'display_name'),
         enabled=pulumi.get(__ret__, 'enabled'),
         id=pulumi.get(__ret__, 'id'),
+        labels=pulumi.get(__ret__, 'labels'),
         region=pulumi.get(__ret__, 'region'),
         resource_id=pulumi.get(__ret__, 'resource_id'),
         resource_type=pulumi.get(__ret__, 'resource_type'),
@@ -216,6 +229,7 @@ def get_telemetrylink_output(region: pulumi.Input[Optional[Optional[_builtins.st
         display_name=pulumi.get(__response__, 'display_name'),
         enabled=pulumi.get(__response__, 'enabled'),
         id=pulumi.get(__response__, 'id'),
+        labels=pulumi.get(__response__, 'labels'),
         region=pulumi.get(__response__, 'region'),
         resource_id=pulumi.get(__response__, 'resource_id'),
         resource_type=pulumi.get(__response__, 'resource_type'),

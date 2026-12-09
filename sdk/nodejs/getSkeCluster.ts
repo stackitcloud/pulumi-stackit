@@ -67,7 +67,7 @@ export interface GetSkeClusterResult {
      */
     readonly id: string;
     /**
-     * The minimum Kubernetes version, this field is always nil. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/). To get the current kubernetes version being used for your cluster, use the `kubernetesVersionUsed` field.
+     * The minimum Kubernetes version, this field is always nil. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/). To get the current kubernetes version being used for your cluster, use the `kubernetesVersionUsed` field.
      */
     readonly kubernetesVersionMin: string;
     /**

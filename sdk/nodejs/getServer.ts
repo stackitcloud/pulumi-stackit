@@ -59,6 +59,10 @@ export interface GetServerResult {
      */
     readonly bootVolume: outputs.GetServerBootVolume;
     /**
+     * Whether the server has a config drive mounted for metadata and user data.
+     */
+    readonly configDrive: boolean;
+    /**
      * Date-time when the server was created
      */
     readonly createdAt: string;

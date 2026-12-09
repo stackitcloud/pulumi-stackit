@@ -82,6 +82,10 @@ export class Telemetrylink extends pulumi.CustomResource {
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
+     * Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+     */
+    declare public readonly labels: pulumi.Output<{[key: string]: string} | undefined>;
+    /**
      * STACKIT region name the resource is located in. If not defined, the provider region is used.
      */
     declare public readonly region: pulumi.Output<string>;
@@ -124,6 +128,7 @@ export class Telemetrylink extends pulumi.CustomResource {
             resourceInputs["description"] = state?.description;
             resourceInputs["displayName"] = state?.displayName;
             resourceInputs["enabled"] = state?.enabled;
+            resourceInputs["labels"] = state?.labels;
             resourceInputs["region"] = state?.region;
             resourceInputs["resourceId"] = state?.resourceId;
             resourceInputs["resourceType"] = state?.resourceType;
@@ -149,6 +154,7 @@ export class Telemetrylink extends pulumi.CustomResource {
             resourceInputs["description"] = args?.description;
             resourceInputs["displayName"] = args?.displayName;
             resourceInputs["enabled"] = args?.enabled;
+            resourceInputs["labels"] = args?.labels;
             resourceInputs["region"] = args?.region;
             resourceInputs["resourceId"] = args?.resourceId;
             resourceInputs["resourceType"] = args?.resourceType;
@@ -196,6 +202,10 @@ export interface TelemetrylinkState {
      * Whether the Telemetry Link is enabled or not.
      */
     enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+     */
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * STACKIT region name the resource is located in. If not defined, the provider region is used.
      */
@@ -249,6 +259,10 @@ export interface TelemetrylinkArgs {
      * Whether the Telemetry Link is enabled or not.
      */
     enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+     */
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * STACKIT region name the resource is located in. If not defined, the provider region is used.
      */

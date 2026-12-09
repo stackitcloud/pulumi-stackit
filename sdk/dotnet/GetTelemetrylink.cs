@@ -138,6 +138,10 @@ namespace Pulumi.Stackit
         /// </summary>
         public readonly string Id;
         /// <summary>
+        /// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+        /// </summary>
+        public readonly ImmutableDictionary<string, string> Labels;
+        /// <summary>
         /// STACKIT region name the resource is located in. If not defined, the provider region is used.
         /// </summary>
         public readonly string? Region;
@@ -152,6 +156,7 @@ namespace Pulumi.Stackit
         /// <summary>
         /// The status of the TelemetryLink, possible values: Possible values are: `Active`, `Inactive`, `Failed`, `Reconciling`, `Deleting`.
         /// </summary>
+        [Obsolete(@"status is deprecated and will be removed after February 2027.")]
         public readonly string Status;
         /// <summary>
         /// The Telemetry Router ID.
@@ -170,6 +175,8 @@ namespace Pulumi.Stackit
 
             string id,
 
+            ImmutableDictionary<string, string> labels,
+
             string? region,
 
             string resourceId,
@@ -185,10 +192,13 @@ namespace Pulumi.Stackit
             DisplayName = displayName;
             Enabled = enabled;
             Id = id;
+            Labels = labels;
             Region = region;
             ResourceId = resourceId;
             ResourceType = resourceType;
+#pragma warning disable CS0618
             Status = status;
+#pragma warning restore CS0618
             TelemetryRouterId = telemetryRouterId;
         }
     }

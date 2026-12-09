@@ -32,10 +32,12 @@ namespace Pulumi.Stackit.Outputs
         /// <summary>
         /// A set of equality matchers an alert has to fulfill to match the node. This field is deprecated and will be removed after 10th March 2026, use `Matchers` in the `Routes` instead
         /// </summary>
+        [Obsolete(@"Use `Matchers` in the `Routes` instead.")]
         public readonly ImmutableDictionary<string, string> Match;
         /// <summary>
         /// A set of regex-matchers an alert has to fulfill to match the node. This field is deprecated and will be removed after 10th March 2026, use `Matchers` in the `Routes` instead
         /// </summary>
+        [Obsolete(@"Use `Matchers` in the `Routes` instead.")]
         public readonly ImmutableDictionary<string, string> MatchRegex;
         /// <summary>
         /// A list of matchers that an alert has to fulfill to match the node. A matcher is a string with a syntax inspired by PromQL and OpenMetrics.
@@ -74,8 +76,12 @@ namespace Pulumi.Stackit.Outputs
             GroupBies = groupBies;
             GroupInterval = groupInterval;
             GroupWait = groupWait;
+#pragma warning disable CS0618
             Match = match;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             MatchRegex = matchRegex;
+#pragma warning restore CS0618
             Matchers = matchers;
             Receiver = receiver;
             RepeatInterval = repeatInterval;

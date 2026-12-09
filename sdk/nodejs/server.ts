@@ -85,6 +85,10 @@ export class Server extends pulumi.CustomResource {
      */
     declare public readonly bootVolume: pulumi.Output<outputs.ServerBootVolume | undefined>;
     /**
+     * Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+     */
+    declare public readonly configDrive: pulumi.Output<boolean>;
+    /**
      * Date-time when the server was created
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
@@ -158,6 +162,7 @@ export class Server extends pulumi.CustomResource {
             resourceInputs["agent"] = state?.agent;
             resourceInputs["availabilityZone"] = state?.availabilityZone;
             resourceInputs["bootVolume"] = state?.bootVolume;
+            resourceInputs["configDrive"] = state?.configDrive;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["desiredStatus"] = state?.desiredStatus;
             resourceInputs["imageId"] = state?.imageId;
@@ -184,6 +189,7 @@ export class Server extends pulumi.CustomResource {
             resourceInputs["agent"] = args?.agent;
             resourceInputs["availabilityZone"] = args?.availabilityZone;
             resourceInputs["bootVolume"] = args?.bootVolume;
+            resourceInputs["configDrive"] = args?.configDrive;
             resourceInputs["desiredStatus"] = args?.desiredStatus;
             resourceInputs["imageId"] = args?.imageId;
             resourceInputs["keypairName"] = args?.keypairName;
@@ -224,6 +230,10 @@ export interface ServerState {
      * The boot volume for the server
      */
     bootVolume?: pulumi.Input<inputs.ServerBootVolume | undefined>;
+    /**
+     * Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+     */
+    configDrive?: pulumi.Input<boolean | undefined>;
     /**
      * Date-time when the server was created
      */
@@ -302,6 +312,10 @@ export interface ServerArgs {
      * The boot volume for the server
      */
     bootVolume?: pulumi.Input<inputs.ServerBootVolume | undefined>;
+    /**
+     * Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+     */
+    configDrive?: pulumi.Input<boolean | undefined>;
     /**
      * The desired status of the server resource. Possible values are: `active`, `inactive`, `deallocated`.
      */

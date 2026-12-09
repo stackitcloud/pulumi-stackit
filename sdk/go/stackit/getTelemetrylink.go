@@ -46,6 +46,8 @@ type LookupTelemetrylinkResult struct {
 	Enabled bool `pulumi:"enabled"`
 	// Terraform's internal resource identifier. It is structured as "`resourceType`, `resourceId`,`region`".
 	Id string `pulumi:"id"`
+	// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+	Labels map[string]string `pulumi:"labels"`
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
 	Region *string `pulumi:"region"`
 	// STACKIT project ID, folder ID, or organization ID associated with the Telemetry Link resource.
@@ -117,6 +119,11 @@ func (o LookupTelemetrylinkResultOutput) Enabled() pulumi.BoolOutput {
 // Terraform's internal resource identifier. It is structured as "`resourceType`, `resourceId`,`region`".
 func (o LookupTelemetrylinkResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTelemetrylinkResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+func (o LookupTelemetrylinkResultOutput) Labels() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupTelemetrylinkResult) map[string]string { return v.Labels }).(pulumi.StringMapOutput)
 }
 
 // STACKIT region name the resource is located in. If not defined, the provider region is used.

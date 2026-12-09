@@ -79,6 +79,7 @@ namespace Pulumi.Stackit
         /// The status of the access token. Possible values are: `Active`, `Expired`, `Deleting`.
         /// </summary>
         [Output("status")]
+        [Obsolete(@"status is deprecated and will be removed after February 2027.")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
@@ -250,6 +251,7 @@ namespace Pulumi.Stackit
         /// The status of the access token. Possible values are: `Active`, `Expired`, `Deleting`.
         /// </summary>
         [Input("status")]
+        [Obsolete(@"status is deprecated and will be removed after February 2027.")]
         public Input<string>? Status { get; set; }
 
         /// <summary>

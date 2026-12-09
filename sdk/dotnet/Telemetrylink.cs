@@ -65,6 +65,12 @@ namespace Pulumi.Stackit
         public Output<bool> Enabled { get; private set; } = null!;
 
         /// <summary>
+        /// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+        /// </summary>
+        [Output("labels")]
+        public Output<ImmutableDictionary<string, string>?> Labels { get; private set; } = null!;
+
+        /// <summary>
         /// STACKIT region name the resource is located in. If not defined, the provider region is used.
         /// </summary>
         [Output("region")]
@@ -86,6 +92,7 @@ namespace Pulumi.Stackit
         /// The status of the TelemetryLink, possible values: Possible values are: `Active`, `Inactive`, `Failed`, `Reconciling`, `Deleting`.
         /// </summary>
         [Output("status")]
+        [Obsolete(@"status is deprecated and will be removed after February 2027.")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
@@ -203,6 +210,18 @@ namespace Pulumi.Stackit
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
+        [Input("labels")]
+        private InputMap<string>? _labels;
+
+        /// <summary>
+        /// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+        /// </summary>
+        public InputMap<string> Labels
+        {
+            get => _labels ?? (_labels = new InputMap<string>());
+            set => _labels = value;
+        }
+
         /// <summary>
         /// STACKIT region name the resource is located in. If not defined, the provider region is used.
         /// </summary>
@@ -298,6 +317,18 @@ namespace Pulumi.Stackit
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
+        [Input("labels")]
+        private InputMap<string>? _labels;
+
+        /// <summary>
+        /// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+        /// </summary>
+        public InputMap<string> Labels
+        {
+            get => _labels ?? (_labels = new InputMap<string>());
+            set => _labels = value;
+        }
+
         /// <summary>
         /// STACKIT region name the resource is located in. If not defined, the provider region is used.
         /// </summary>
@@ -320,6 +351,7 @@ namespace Pulumi.Stackit
         /// The status of the TelemetryLink, possible values: Possible values are: `Active`, `Inactive`, `Failed`, `Reconciling`, `Deleting`.
         /// </summary>
         [Input("status")]
+        [Obsolete(@"status is deprecated and will be removed after February 2027.")]
         public Input<string>? Status { get; set; }
 
         /// <summary>

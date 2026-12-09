@@ -131,6 +131,10 @@ namespace Pulumi.Stackit
         /// </summary>
         public readonly Outputs.GetServerBootVolumeResult BootVolume;
         /// <summary>
+        /// Whether the server has a config drive mounted for metadata and user data.
+        /// </summary>
+        public readonly bool ConfigDrive;
+        /// <summary>
         /// Date-time when the server was created
         /// </summary>
         public readonly string CreatedAt;
@@ -197,6 +201,8 @@ namespace Pulumi.Stackit
 
             Outputs.GetServerBootVolumeResult bootVolume,
 
+            bool configDrive,
+
             string createdAt,
 
             string id,
@@ -229,6 +235,7 @@ namespace Pulumi.Stackit
             Agent = agent;
             AvailabilityZone = availabilityZone;
             BootVolume = bootVolume;
+            ConfigDrive = configDrive;
             CreatedAt = createdAt;
             Id = id;
             ImageId = imageId;

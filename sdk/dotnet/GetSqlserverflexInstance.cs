@@ -129,6 +129,7 @@ namespace Pulumi.Stackit
         /// <summary>
         /// The Access Control List (ACL) for the SQLServer Flex instance.
         /// </summary>
+        [Obsolete(@"acl is deprecated and will be removed after February 2027. Use instead `network.acl`.")]
         public readonly ImmutableArray<string> Acls;
         /// <summary>
         /// The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *").
@@ -142,6 +143,7 @@ namespace Pulumi.Stackit
         /// Parameter to define which key to use for storage encryption.
         /// </summary>
         public readonly Outputs.GetSqlserverflexInstanceEncryptionResult Encryption;
+        [Obsolete(@"flavor is deprecated and will be removed after February 2027. Use instead `FlavorId`. You can list available flavors using the datasource `stackit.getSqlserverflexFlavors`.")]
         public readonly Outputs.GetSqlserverflexInstanceFlavorResult Flavor;
         /// <summary>
         /// The flavor ID of the SQLServer Flex instance.
@@ -166,6 +168,7 @@ namespace Pulumi.Stackit
         /// <summary>
         /// Custom parameters for the SQLServer Flex instance.
         /// </summary>
+        [Obsolete(@"option is deprecated and will be removed after February 2027.")]
         public readonly Outputs.GetSqlserverflexInstanceOptionsResult Options;
         /// <summary>
         /// STACKIT project ID to which the instance is associated.
@@ -219,17 +222,23 @@ namespace Pulumi.Stackit
 
             string version)
         {
+#pragma warning disable CS0618
             Acls = acls;
+#pragma warning restore CS0618
             BackupSchedule = backupSchedule;
             Edition = edition;
             Encryption = encryption;
+#pragma warning disable CS0618
             Flavor = flavor;
+#pragma warning restore CS0618
             FlavorId = flavorId;
             Id = id;
             InstanceId = instanceId;
             Name = name;
             Network = network;
+#pragma warning disable CS0618
             Options = options;
+#pragma warning restore CS0618
             ProjectId = projectId;
             Region = region;
             Replicas = replicas;

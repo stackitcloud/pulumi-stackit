@@ -24,6 +24,7 @@ namespace Pulumi.Stackit.Outputs
         /// <summary>
         /// A single argus block as defined below. This field is deprecated and will be removed 06 January 2026.
         /// </summary>
+        [Obsolete(@"Use observability instead.")]
         public readonly Outputs.GetSkeClusterExtensionsArgusResult Argus;
         /// <summary>
         /// DNS extension configuration
@@ -48,7 +49,9 @@ namespace Pulumi.Stackit.Outputs
         {
             Acl = acl;
             ApplicationLoadBalancer = applicationLoadBalancer;
+#pragma warning disable CS0618
             Argus = argus;
+#pragma warning restore CS0618
             Dns = dns;
             Observability = observability;
         }

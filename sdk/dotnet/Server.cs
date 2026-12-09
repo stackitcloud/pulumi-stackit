@@ -60,6 +60,12 @@ namespace Pulumi.Stackit
         public Output<Outputs.ServerBootVolume?> BootVolume { get; private set; } = null!;
 
         /// <summary>
+        /// Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+        /// </summary>
+        [Output("configDrive")]
+        public Output<bool> ConfigDrive { get; private set; } = null!;
+
+        /// <summary>
         /// Date-time when the server was created
         /// </summary>
         [Output("createdAt")]
@@ -215,6 +221,12 @@ namespace Pulumi.Stackit
         public Input<Inputs.ServerBootVolumeArgs>? BootVolume { get; set; }
 
         /// <summary>
+        /// Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+        /// </summary>
+        [Input("configDrive")]
+        public Input<bool>? ConfigDrive { get; set; }
+
+        /// <summary>
         /// The desired status of the server resource. Possible values are: `Active`, `Inactive`, `Deallocated`.
         /// </summary>
         [Input("desiredStatus")]
@@ -317,6 +329,12 @@ namespace Pulumi.Stackit
         /// </summary>
         [Input("bootVolume")]
         public Input<Inputs.ServerBootVolumeGetArgs>? BootVolume { get; set; }
+
+        /// <summary>
+        /// Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+        /// </summary>
+        [Input("configDrive")]
+        public Input<bool>? ConfigDrive { get; set; }
 
         /// <summary>
         /// Date-time when the server was created

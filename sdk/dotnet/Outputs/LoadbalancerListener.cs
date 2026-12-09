@@ -25,6 +25,7 @@ namespace Pulumi.Stackit.Outputs
         /// <summary>
         /// A list of domain names to match in order to pass TLS traffic to the target pool in the current listener
         /// </summary>
+        [Obsolete(@"`ServerNameIndicators` is deprecated and will be removed after October 2026")]
         public readonly ImmutableArray<Outputs.LoadbalancerListenerServerNameIndicator> ServerNameIndicators;
         /// <summary>
         /// Reference target pool by target pool name.
@@ -58,7 +59,9 @@ namespace Pulumi.Stackit.Outputs
             DisplayName = displayName;
             Port = port;
             Protocol = protocol;
+#pragma warning disable CS0618
             ServerNameIndicators = serverNameIndicators;
+#pragma warning restore CS0618
             TargetPool = targetPool;
             Tcp = tcp;
             Udp = udp;

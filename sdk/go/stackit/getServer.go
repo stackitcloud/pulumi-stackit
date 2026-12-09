@@ -44,6 +44,8 @@ type LookupServerResult struct {
 	AvailabilityZone string `pulumi:"availabilityZone"`
 	// The boot volume for the server
 	BootVolume GetServerBootVolume `pulumi:"bootVolume"`
+	// Whether the server has a config drive mounted for metadata and user data.
+	ConfigDrive bool `pulumi:"configDrive"`
 	// Date-time when the server was created
 	CreatedAt string `pulumi:"createdAt"`
 	// Terraform's internal resource ID. It is structured as "`projectId`,`region`,`serverId`".
@@ -126,6 +128,11 @@ func (o LookupServerResultOutput) AvailabilityZone() pulumi.StringOutput {
 // The boot volume for the server
 func (o LookupServerResultOutput) BootVolume() GetServerBootVolumeOutput {
 	return o.ApplyT(func(v LookupServerResult) GetServerBootVolume { return v.BootVolume }).(GetServerBootVolumeOutput)
+}
+
+// Whether the server has a config drive mounted for metadata and user data.
+func (o LookupServerResultOutput) ConfigDrive() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupServerResult) bool { return v.ConfigDrive }).(pulumi.BoolOutput)
 }
 
 // Date-time when the server was created

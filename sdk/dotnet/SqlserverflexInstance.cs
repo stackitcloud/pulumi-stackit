@@ -25,6 +25,7 @@ namespace Pulumi.Stackit
         /// The Access Control List (ACL) for the SQLServer Flex instance.
         /// </summary>
         [Output("acls")]
+        [Obsolete(@"acl is deprecated and will be removed after February 2027. Use instead `network.acl`.")]
         public Output<ImmutableArray<string>> Acls { get; private set; } = null!;
 
         /// <summary>
@@ -46,6 +47,7 @@ namespace Pulumi.Stackit
         public Output<Outputs.SqlserverflexInstanceEncryption?> Encryption { get; private set; } = null!;
 
         [Output("flavor")]
+        [Obsolete(@"flavor is deprecated and will be removed after February 2027. Use instead `FlavorId`. You can list available flavors using the datasource `stackit.getSqlserverflexFlavors`.")]
         public Output<Outputs.SqlserverflexInstanceFlavor> Flavor { get; private set; } = null!;
 
         /// <summary>
@@ -73,6 +75,7 @@ namespace Pulumi.Stackit
         public Output<Outputs.SqlserverflexInstanceNetwork> Network { get; private set; } = null!;
 
         [Output("options")]
+        [Obsolete(@"option is deprecated and will be removed after February 2027.")]
         public Output<Outputs.SqlserverflexInstanceOptions> Options { get; private set; } = null!;
 
         /// <summary>
@@ -181,6 +184,7 @@ namespace Pulumi.Stackit
         public Input<Inputs.SqlserverflexInstanceEncryptionArgs>? Encryption { get; set; }
 
         [Input("flavor")]
+        [Obsolete(@"flavor is deprecated and will be removed after February 2027. Use instead `FlavorId`. You can list available flavors using the datasource `stackit.getSqlserverflexFlavors`.")]
         public Input<Inputs.SqlserverflexInstanceFlavorArgs>? Flavor { get; set; }
 
         /// <summary>
@@ -202,6 +206,7 @@ namespace Pulumi.Stackit
         public Input<Inputs.SqlserverflexInstanceNetworkArgs>? Network { get; set; }
 
         [Input("options")]
+        [Obsolete(@"option is deprecated and will be removed after February 2027.")]
         public Input<Inputs.SqlserverflexInstanceOptionsArgs>? Options { get; set; }
 
         /// <summary>
@@ -274,6 +279,7 @@ namespace Pulumi.Stackit
         public Input<Inputs.SqlserverflexInstanceEncryptionGetArgs>? Encryption { get; set; }
 
         [Input("flavor")]
+        [Obsolete(@"flavor is deprecated and will be removed after February 2027. Use instead `FlavorId`. You can list available flavors using the datasource `stackit.getSqlserverflexFlavors`.")]
         public Input<Inputs.SqlserverflexInstanceFlavorGetArgs>? Flavor { get; set; }
 
         /// <summary>
@@ -301,6 +307,7 @@ namespace Pulumi.Stackit
         public Input<Inputs.SqlserverflexInstanceNetworkGetArgs>? Network { get; set; }
 
         [Input("options")]
+        [Obsolete(@"option is deprecated and will be removed after February 2027.")]
         public Input<Inputs.SqlserverflexInstanceOptionsGetArgs>? Options { get; set; }
 
         /// <summary>

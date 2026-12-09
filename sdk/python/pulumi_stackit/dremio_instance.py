@@ -296,7 +296,7 @@ class DremioInstance(pulumi.CustomResource):
                  timeouts: pulumi.Input[Optional[Union['DremioInstanceTimeoutsArgs', 'DremioInstanceTimeoutsArgsDict', 'outputs.DremioInstanceTimeouts']]] = None,
                  __props__=None):
         """
-        Manages a STACKIT Dremio instance. This service is only available when the provider is configured with `default_region = "eu01"`.
+        Manages a STACKIT Dremio instance.
 
         > This resource is part of the experimental feature dremio and is likely going to undergo significant changes or be removed in the future. Use it at your own discretion.
 
@@ -323,7 +323,7 @@ class DremioInstance(pulumi.CustomResource):
                  args: DremioInstanceArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a STACKIT Dremio instance. This service is only available when the provider is configured with `default_region = "eu01"`.
+        Manages a STACKIT Dremio instance.
 
         > This resource is part of the experimental feature dremio and is likely going to undergo significant changes or be removed in the future. Use it at your own discretion.
 

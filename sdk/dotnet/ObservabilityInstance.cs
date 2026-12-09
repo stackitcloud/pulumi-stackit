@@ -55,12 +55,14 @@ namespace Pulumi.Stackit
         /// Specifies an initial Grafana admin password.
         /// </summary>
         [Output("grafanaInitialAdminPassword")]
+        [Obsolete(@"This attribute is deprecated and will be removed on July 5, 2026. Use `GrafanaAdminEnabled` instead.")]
         public Output<string> GrafanaInitialAdminPassword { get; private set; } = null!;
 
         /// <summary>
         /// Specifies an initial Grafana admin username.
         /// </summary>
         [Output("grafanaInitialAdminUser")]
+        [Obsolete(@"This attribute is deprecated and will be removed on July 5, 2026. Use `GrafanaAdminEnabled` instead.")]
         public Output<string> GrafanaInitialAdminUser { get; private set; } = null!;
 
         /// <summary>
@@ -398,6 +400,7 @@ namespace Pulumi.Stackit
         /// Specifies an initial Grafana admin username.
         /// </summary>
         [Input("grafanaInitialAdminUser")]
+        [Obsolete(@"This attribute is deprecated and will be removed on July 5, 2026. Use `GrafanaAdminEnabled` instead.")]
         public Input<string>? GrafanaInitialAdminUser { get; set; }
 
         /// <summary>

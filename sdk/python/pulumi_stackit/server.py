@@ -27,6 +27,7 @@ class ServerArgs:
                  agent: pulumi.Input[Optional['ServerAgentArgs']] = None,
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  boot_volume: pulumi.Input[Optional['ServerBootVolumeArgs']] = None,
+                 config_drive: pulumi.Input[Optional[_builtins.bool]] = None,
                  desired_status: pulumi.Input[Optional[_builtins.str]] = None,
                  image_id: pulumi.Input[Optional[_builtins.str]] = None,
                  keypair_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -44,6 +45,7 @@ class ServerArgs:
         :param pulumi.Input['ServerAgentArgs'] agent: The STACKIT Server Agent configured for the server
         :param pulumi.Input[_builtins.str] availability_zone: The availability zone of the server.
         :param pulumi.Input['ServerBootVolumeArgs'] boot_volume: The boot volume for the server
+        :param pulumi.Input[_builtins.bool] config_drive: Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
         :param pulumi.Input[_builtins.str] desired_status: The desired status of the server resource. Possible values are: `active`, `inactive`, `deallocated`.
         :param pulumi.Input[_builtins.str] image_id: The image ID to be used for an ephemeral disk on the server.
         :param pulumi.Input[_builtins.str] keypair_name: The name of the keypair used during server creation.
@@ -63,6 +65,8 @@ class ServerArgs:
             pulumi.set(__self__, "availability_zone", availability_zone)
         if boot_volume is not None:
             pulumi.set(__self__, "boot_volume", boot_volume)
+        if config_drive is not None:
+            pulumi.set(__self__, "config_drive", config_drive)
         if desired_status is not None:
             pulumi.set(__self__, "desired_status", desired_status)
         if image_id is not None:
@@ -151,6 +155,18 @@ class ServerArgs:
     @boot_volume.setter
     def boot_volume(self, value: pulumi.Input[Optional['ServerBootVolumeArgs']]):
         pulumi.set(self, "boot_volume", value)
+
+    @_builtins.property
+    @pulumi.getter(name="configDrive")
+    def config_drive(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+        """
+        return pulumi.get(self, "config_drive")
+
+    @config_drive.setter
+    def config_drive(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "config_drive", value)
 
     @_builtins.property
     @pulumi.getter(name="desiredStatus")
@@ -256,6 +272,7 @@ class _ServerState:
                  agent: pulumi.Input[Optional['ServerAgentArgs']] = None,
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  boot_volume: pulumi.Input[Optional['ServerBootVolumeArgs']] = None,
+                 config_drive: pulumi.Input[Optional[_builtins.bool]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  desired_status: pulumi.Input[Optional[_builtins.str]] = None,
                  image_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -277,6 +294,7 @@ class _ServerState:
         :param pulumi.Input['ServerAgentArgs'] agent: The STACKIT Server Agent configured for the server
         :param pulumi.Input[_builtins.str] availability_zone: The availability zone of the server.
         :param pulumi.Input['ServerBootVolumeArgs'] boot_volume: The boot volume for the server
+        :param pulumi.Input[_builtins.bool] config_drive: Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
         :param pulumi.Input[_builtins.str] created_at: Date-time when the server was created
         :param pulumi.Input[_builtins.str] desired_status: The desired status of the server resource. Possible values are: `active`, `inactive`, `deallocated`.
         :param pulumi.Input[_builtins.str] image_id: The image ID to be used for an ephemeral disk on the server.
@@ -300,6 +318,8 @@ class _ServerState:
             pulumi.set(__self__, "availability_zone", availability_zone)
         if boot_volume is not None:
             pulumi.set(__self__, "boot_volume", boot_volume)
+        if config_drive is not None:
+            pulumi.set(__self__, "config_drive", config_drive)
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
         if desired_status is not None:
@@ -376,6 +396,18 @@ class _ServerState:
     @boot_volume.setter
     def boot_volume(self, value: pulumi.Input[Optional['ServerBootVolumeArgs']]):
         pulumi.set(self, "boot_volume", value)
+
+    @_builtins.property
+    @pulumi.getter(name="configDrive")
+    def config_drive(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+        """
+        return pulumi.get(self, "config_drive")
+
+    @config_drive.setter
+    def config_drive(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "config_drive", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -556,6 +588,7 @@ class Server(pulumi.CustomResource):
                  agent: pulumi.Input[Optional[Union['ServerAgentArgs', 'ServerAgentArgsDict', 'outputs.ServerAgent']]] = None,
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  boot_volume: pulumi.Input[Optional[Union['ServerBootVolumeArgs', 'ServerBootVolumeArgsDict', 'outputs.ServerBootVolume']]] = None,
+                 config_drive: pulumi.Input[Optional[_builtins.bool]] = None,
                  desired_status: pulumi.Input[Optional[_builtins.str]] = None,
                  image_id: pulumi.Input[Optional[_builtins.str]] = None,
                  keypair_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -597,6 +630,7 @@ class Server(pulumi.CustomResource):
         :param pulumi.Input[Union['ServerAgentArgs', 'ServerAgentArgsDict', 'outputs.ServerAgent']] agent: The STACKIT Server Agent configured for the server
         :param pulumi.Input[_builtins.str] availability_zone: The availability zone of the server.
         :param pulumi.Input[Union['ServerBootVolumeArgs', 'ServerBootVolumeArgsDict', 'outputs.ServerBootVolume']] boot_volume: The boot volume for the server
+        :param pulumi.Input[_builtins.bool] config_drive: Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
         :param pulumi.Input[_builtins.str] desired_status: The desired status of the server resource. Possible values are: `active`, `inactive`, `deallocated`.
         :param pulumi.Input[_builtins.str] image_id: The image ID to be used for an ephemeral disk on the server.
         :param pulumi.Input[_builtins.str] keypair_name: The name of the keypair used during server creation.
@@ -657,6 +691,7 @@ class Server(pulumi.CustomResource):
                  agent: pulumi.Input[Optional[Union['ServerAgentArgs', 'ServerAgentArgsDict', 'outputs.ServerAgent']]] = None,
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  boot_volume: pulumi.Input[Optional[Union['ServerBootVolumeArgs', 'ServerBootVolumeArgsDict', 'outputs.ServerBootVolume']]] = None,
+                 config_drive: pulumi.Input[Optional[_builtins.bool]] = None,
                  desired_status: pulumi.Input[Optional[_builtins.str]] = None,
                  image_id: pulumi.Input[Optional[_builtins.str]] = None,
                  keypair_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -680,6 +715,7 @@ class Server(pulumi.CustomResource):
             __props__.__dict__["agent"] = agent
             __props__.__dict__["availability_zone"] = availability_zone
             __props__.__dict__["boot_volume"] = boot_volume
+            __props__.__dict__["config_drive"] = config_drive
             __props__.__dict__["desired_status"] = desired_status
             __props__.__dict__["image_id"] = image_id
             __props__.__dict__["keypair_name"] = keypair_name
@@ -712,6 +748,7 @@ class Server(pulumi.CustomResource):
             agent: pulumi.Input[Optional[Union['ServerAgentArgs', 'ServerAgentArgsDict', 'outputs.ServerAgent']]] = None,
             availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
             boot_volume: pulumi.Input[Optional[Union['ServerBootVolumeArgs', 'ServerBootVolumeArgsDict', 'outputs.ServerBootVolume']]] = None,
+            config_drive: pulumi.Input[Optional[_builtins.bool]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             desired_status: pulumi.Input[Optional[_builtins.str]] = None,
             image_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -737,6 +774,7 @@ class Server(pulumi.CustomResource):
         :param pulumi.Input[Union['ServerAgentArgs', 'ServerAgentArgsDict', 'outputs.ServerAgent']] agent: The STACKIT Server Agent configured for the server
         :param pulumi.Input[_builtins.str] availability_zone: The availability zone of the server.
         :param pulumi.Input[Union['ServerBootVolumeArgs', 'ServerBootVolumeArgsDict', 'outputs.ServerBootVolume']] boot_volume: The boot volume for the server
+        :param pulumi.Input[_builtins.bool] config_drive: Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
         :param pulumi.Input[_builtins.str] created_at: Date-time when the server was created
         :param pulumi.Input[_builtins.str] desired_status: The desired status of the server resource. Possible values are: `active`, `inactive`, `deallocated`.
         :param pulumi.Input[_builtins.str] image_id: The image ID to be used for an ephemeral disk on the server.
@@ -760,6 +798,7 @@ class Server(pulumi.CustomResource):
         __props__.__dict__["agent"] = agent
         __props__.__dict__["availability_zone"] = availability_zone
         __props__.__dict__["boot_volume"] = boot_volume
+        __props__.__dict__["config_drive"] = config_drive
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["desired_status"] = desired_status
         __props__.__dict__["image_id"] = image_id
@@ -783,6 +822,7 @@ class Server(pulumi.CustomResource):
             agent: pulumi.Input[Optional[Union['ServerAgentArgs', 'ServerAgentArgsDict', 'outputs.ServerAgent']]] = None,
             availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
             boot_volume: pulumi.Input[Optional[Union['ServerBootVolumeArgs', 'ServerBootVolumeArgsDict', 'outputs.ServerBootVolume']]] = None,
+            config_drive: pulumi.Input[Optional[_builtins.bool]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             desired_status: pulumi.Input[Optional[_builtins.str]] = None,
             image_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -802,6 +842,7 @@ class Server(pulumi.CustomResource):
         __props__["agent"] = agent
         __props__["availabilityZone"] = availability_zone
         __props__["bootVolume"] = boot_volume
+        __props__["configDrive"] = config_drive
         __props__["createdAt"] = created_at
         __props__["desiredStatus"] = desired_status
         __props__["imageId"] = image_id
@@ -849,6 +890,14 @@ class Server(pulumi.CustomResource):
         The boot volume for the server
         """
         return pulumi.get(self, "boot_volume")
+
+    @_builtins.property
+    @pulumi.getter(name="configDrive")
+    def config_drive(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+        """
+        return pulumi.get(self, "config_drive")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")

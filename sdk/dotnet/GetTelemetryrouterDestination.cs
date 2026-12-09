@@ -175,6 +175,7 @@ namespace Pulumi.Stackit
         /// <summary>
         /// The status of the TelemetryRouter destination, possible values: Possible values are: `Reconciling`, `Active`, `Deleting`.
         /// </summary>
+        [Obsolete(@"status is deprecated and will be removed after February 2027.")]
         public readonly string Status;
 
         [OutputConstructor]
@@ -211,7 +212,9 @@ namespace Pulumi.Stackit
             InstanceId = instanceId;
             ProjectId = projectId;
             Region = region;
+#pragma warning disable CS0618
             Status = status;
+#pragma warning restore CS0618
         }
     }
 }

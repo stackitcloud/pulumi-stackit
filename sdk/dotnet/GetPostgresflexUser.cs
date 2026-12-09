@@ -129,6 +129,7 @@ namespace Pulumi.Stackit
     [OutputType]
     public sealed class GetPostgresflexUserResult
     {
+        [Obsolete(@"host is deprecated and will be removed after February 2027. The host can be retrieved from the instance `connection_info.write.host`.")]
         public readonly string Host;
         /// <summary>
         /// Terraform's internal data source. ID. It is structured as "`ProjectId`,`Region`,`InstanceId`,`UserId`".
@@ -138,6 +139,7 @@ namespace Pulumi.Stackit
         /// ID of the PostgresFlex instance.
         /// </summary>
         public readonly string InstanceId;
+        [Obsolete(@"port is deprecated and will be removed after February 2027. The port can be retrieved from the instance `connection_info.write.port`.")]
         public readonly int Port;
         /// <summary>
         /// STACKIT project ID to which the instance is associated.
@@ -174,10 +176,14 @@ namespace Pulumi.Stackit
 
             string username)
         {
+#pragma warning disable CS0618
             Host = host;
+#pragma warning restore CS0618
             Id = id;
             InstanceId = instanceId;
+#pragma warning disable CS0618
             Port = port;
+#pragma warning restore CS0618
             ProjectId = projectId;
             Region = region;
             Roles = roles;

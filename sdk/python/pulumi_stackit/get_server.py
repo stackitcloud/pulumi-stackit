@@ -27,7 +27,7 @@ class GetServerResult:
     """
     A collection of values returned by getServer.
     """
-    def __init__(__self__, affinity_group=None, agent=None, availability_zone=None, boot_volume=None, created_at=None, id=None, image_id=None, keypair_name=None, labels=None, launched_at=None, machine_type=None, name=None, network_interfaces=None, project_id=None, region=None, server_id=None, updated_at=None, user_data=None):
+    def __init__(__self__, affinity_group=None, agent=None, availability_zone=None, boot_volume=None, config_drive=None, created_at=None, id=None, image_id=None, keypair_name=None, labels=None, launched_at=None, machine_type=None, name=None, network_interfaces=None, project_id=None, region=None, server_id=None, updated_at=None, user_data=None):
         if affinity_group and not isinstance(affinity_group, str):
             raise TypeError("Expected argument 'affinity_group' to be a str")
         pulumi.set(__self__, "affinity_group", affinity_group)
@@ -40,6 +40,9 @@ class GetServerResult:
         if boot_volume and not isinstance(boot_volume, dict):
             raise TypeError("Expected argument 'boot_volume' to be a dict")
         pulumi.set(__self__, "boot_volume", boot_volume)
+        if config_drive and not isinstance(config_drive, bool):
+            raise TypeError("Expected argument 'config_drive' to be a bool")
+        pulumi.set(__self__, "config_drive", config_drive)
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -114,6 +117,14 @@ class GetServerResult:
         The boot volume for the server
         """
         return pulumi.get(self, "boot_volume")
+
+    @_builtins.property
+    @pulumi.getter(name="configDrive")
+    def config_drive(self) -> _builtins.bool:
+        """
+        Whether the server has a config drive mounted for metadata and user data.
+        """
+        return pulumi.get(self, "config_drive")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -238,6 +249,7 @@ class AwaitableGetServerResult(GetServerResult):
             agent=self.agent,
             availability_zone=self.availability_zone,
             boot_volume=self.boot_volume,
+            config_drive=self.config_drive,
             created_at=self.created_at,
             id=self.id,
             image_id=self.image_id,
@@ -280,6 +292,7 @@ def get_server(project_id: Optional[_builtins.str] = None,
         agent=pulumi.get(__ret__, 'agent'),
         availability_zone=pulumi.get(__ret__, 'availability_zone'),
         boot_volume=pulumi.get(__ret__, 'boot_volume'),
+        config_drive=pulumi.get(__ret__, 'config_drive'),
         created_at=pulumi.get(__ret__, 'created_at'),
         id=pulumi.get(__ret__, 'id'),
         image_id=pulumi.get(__ret__, 'image_id'),
@@ -319,6 +332,7 @@ def get_server_output(project_id: pulumi.Input[Optional[_builtins.str]] = None,
         agent=pulumi.get(__response__, 'agent'),
         availability_zone=pulumi.get(__response__, 'availability_zone'),
         boot_volume=pulumi.get(__response__, 'boot_volume'),
+        config_drive=pulumi.get(__response__, 'config_drive'),
         created_at=pulumi.get(__response__, 'created_at'),
         id=pulumi.get(__response__, 'id'),
         image_id=pulumi.get(__response__, 'image_id'),
