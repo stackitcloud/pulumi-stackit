@@ -280,6 +280,7 @@ namespace Pulumi.Stackit
         /// Token used for authentication. If set, the token flow will be used to authenticate all operations.
         /// </summary>
         [Output("serviceAccountToken")]
+        [Obsolete(@"Authentication via Service Account Token is deprecated and will be removed on December 17, 2025. Please use `ServiceAccountKey` or `ServiceAccountKeyPath` instead. For a smooth transition, refer to our migration guide: https://docs.stackit.cloud/platform/access-and-identity/service-accounts/migrate-flows/")]
         public Output<string?> ServiceAccountToken { get; private set; } = null!;
 
         /// <summary>
@@ -657,6 +658,7 @@ namespace Pulumi.Stackit
         /// Token used for authentication. If set, the token flow will be used to authenticate all operations.
         /// </summary>
         [Input("serviceAccountToken")]
+        [Obsolete(@"Authentication via Service Account Token is deprecated and will be removed on December 17, 2025. Please use `ServiceAccountKey` or `ServiceAccountKeyPath` instead. For a smooth transition, refer to our migration guide: https://docs.stackit.cloud/platform/access-and-identity/service-accounts/migrate-flows/")]
         public Input<string>? ServiceAccountToken { get; set; }
 
         /// <summary>

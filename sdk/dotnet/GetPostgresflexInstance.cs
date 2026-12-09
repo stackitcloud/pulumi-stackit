@@ -117,6 +117,7 @@ namespace Pulumi.Stackit
         /// <summary>
         /// The Access Control List (ACL) for the PostgresFlex instance.
         /// </summary>
+        [Obsolete(@"acl is deprecated and will be removed after February 2027. Use instead `network.acl`.")]
         public readonly ImmutableArray<string> Acls;
         /// <summary>
         /// The schedule for on what time and how often the database backup will be created. Must be a valid cron expression using numeric minute and hour values, e.g: '0 2 * * *'.
@@ -127,6 +128,7 @@ namespace Pulumi.Stackit
         /// </summary>
         public readonly Outputs.GetPostgresflexInstanceConnectionInfoResult ConnectionInfo;
         public readonly Outputs.GetPostgresflexInstanceEncryptionResult Encryption;
+        [Obsolete(@"flavor is deprecated and will be removed after February 2027. Use instead `FlavorId`. You can list available flavors using the datasource `stackit.getPostgresflexFlavors`..")]
         public readonly Outputs.GetPostgresflexInstanceFlavorResult Flavor;
         public readonly string FlavorId;
         /// <summary>
@@ -150,6 +152,7 @@ namespace Pulumi.Stackit
         /// The resource region. If not defined, the provider region is used.
         /// </summary>
         public readonly string? Region;
+        [Obsolete(@"replicas is deprecated and will be removed after February 2027. Use instead `FlavorId` and choose a flavor with your wanted replica configuration. You can list available flavors using the datasource `stackit.getPostgresflexFlavors`.")]
         public readonly int Replicas;
         public readonly int RetentionDays;
         public readonly Outputs.GetPostgresflexInstanceStorageResult Storage;
@@ -189,11 +192,15 @@ namespace Pulumi.Stackit
 
             string version)
         {
+#pragma warning disable CS0618
             Acls = acls;
+#pragma warning restore CS0618
             BackupSchedule = backupSchedule;
             ConnectionInfo = connectionInfo;
             Encryption = encryption;
+#pragma warning disable CS0618
             Flavor = flavor;
+#pragma warning restore CS0618
             FlavorId = flavorId;
             Id = id;
             InstanceId = instanceId;
@@ -201,7 +208,9 @@ namespace Pulumi.Stackit
             Network = network;
             ProjectId = projectId;
             Region = region;
+#pragma warning disable CS0618
             Replicas = replicas;
+#pragma warning restore CS0618
             RetentionDays = retentionDays;
             Storage = storage;
             Version = version;

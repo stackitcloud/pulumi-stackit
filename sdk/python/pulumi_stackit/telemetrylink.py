@@ -28,6 +28,7 @@ class TelemetrylinkArgs:
                  access_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Telemetrylink resource.
@@ -42,6 +43,7 @@ class TelemetrylinkArgs:
         :param pulumi.Input[_builtins.int] access_token_wo_version: User-managed rotation counter for `access_token_wo`. Must be incremented every time `access_token_wo` is changed. Terraform diffs this field to detect token rotations - changing `access_token_wo` alone will NOT trigger an update because it is write-only and never stored in state.
         :param pulumi.Input[_builtins.str] description: The description of the Telemetry Link resource.
         :param pulumi.Input[_builtins.bool] enabled: Whether the Telemetry Link is enabled or not.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
         :param pulumi.Input[_builtins.str] region: STACKIT region name the resource is located in. If not defined, the provider region is used.
         """
         pulumi.set(__self__, "display_name", display_name)
@@ -58,6 +60,8 @@ class TelemetrylinkArgs:
             pulumi.set(__self__, "description", description)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
+        if labels is not None:
+            pulumi.set(__self__, "labels", labels)
         if region is not None:
             pulumi.set(__self__, "region", region)
 
@@ -172,6 +176,18 @@ class TelemetrylinkArgs:
 
     @_builtins.property
     @pulumi.getter
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+        """
+        return pulumi.get(self, "labels")
+
+    @labels.setter
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "labels", value)
+
+    @_builtins.property
+    @pulumi.getter
     def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -193,6 +209,7 @@ class _TelemetrylinkState:
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_id: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -209,6 +226,7 @@ class _TelemetrylinkState:
         :param pulumi.Input[_builtins.str] description: The description of the Telemetry Link resource.
         :param pulumi.Input[_builtins.str] display_name: The displayed name of the Telemetry Link resource.
         :param pulumi.Input[_builtins.bool] enabled: Whether the Telemetry Link is enabled or not.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
         :param pulumi.Input[_builtins.str] region: STACKIT region name the resource is located in. If not defined, the provider region is used.
         :param pulumi.Input[_builtins.str] resource_id: STACKIT project ID, folder ID, or organization ID associated with the Telemetry Link resource.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the TelemetryLink resource, possible values: Possible values are: `organization`, `folder`, `project`.
@@ -229,6 +247,8 @@ class _TelemetrylinkState:
             pulumi.set(__self__, "display_name", display_name)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
+        if labels is not None:
+            pulumi.set(__self__, "labels", labels)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if resource_id is not None:
@@ -330,6 +350,18 @@ class _TelemetrylinkState:
 
     @_builtins.property
     @pulumi.getter
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+        """
+        return pulumi.get(self, "labels")
+
+    @labels.setter
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "labels", value)
+
+    @_builtins.property
+    @pulumi.getter
     def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -402,6 +434,7 @@ class Telemetrylink(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_id: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -426,6 +459,7 @@ class Telemetrylink(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: The description of the Telemetry Link resource.
         :param pulumi.Input[_builtins.str] display_name: The displayed name of the Telemetry Link resource.
         :param pulumi.Input[_builtins.bool] enabled: Whether the Telemetry Link is enabled or not.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
         :param pulumi.Input[_builtins.str] region: STACKIT region name the resource is located in. If not defined, the provider region is used.
         :param pulumi.Input[_builtins.str] resource_id: STACKIT project ID, folder ID, or organization ID associated with the Telemetry Link resource.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the TelemetryLink resource, possible values: Possible values are: `organization`, `folder`, `project`.
@@ -468,6 +502,7 @@ class Telemetrylink(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_id: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -489,6 +524,7 @@ class Telemetrylink(pulumi.CustomResource):
                 raise TypeError("Missing required property 'display_name'")
             __props__.__dict__["display_name"] = display_name
             __props__.__dict__["enabled"] = enabled
+            __props__.__dict__["labels"] = labels
             __props__.__dict__["region"] = region
             if resource_id is None and not opts.urn:
                 raise TypeError("Missing required property 'resource_id'")
@@ -520,6 +556,7 @@ class Telemetrylink(pulumi.CustomResource):
             description: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             resource_id: pulumi.Input[Optional[_builtins.str]] = None,
             resource_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -540,6 +577,7 @@ class Telemetrylink(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: The description of the Telemetry Link resource.
         :param pulumi.Input[_builtins.str] display_name: The displayed name of the Telemetry Link resource.
         :param pulumi.Input[_builtins.bool] enabled: Whether the Telemetry Link is enabled or not.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
         :param pulumi.Input[_builtins.str] region: STACKIT region name the resource is located in. If not defined, the provider region is used.
         :param pulumi.Input[_builtins.str] resource_id: STACKIT project ID, folder ID, or organization ID associated with the Telemetry Link resource.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the TelemetryLink resource, possible values: Possible values are: `organization`, `folder`, `project`.
@@ -557,6 +595,7 @@ class Telemetrylink(pulumi.CustomResource):
         __props__.__dict__["description"] = description
         __props__.__dict__["display_name"] = display_name
         __props__.__dict__["enabled"] = enabled
+        __props__.__dict__["labels"] = labels
         __props__.__dict__["region"] = region
         __props__.__dict__["resource_id"] = resource_id
         __props__.__dict__["resource_type"] = resource_type
@@ -574,6 +613,7 @@ class Telemetrylink(pulumi.CustomResource):
             description: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             resource_id: pulumi.Input[Optional[_builtins.str]] = None,
             resource_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -587,6 +627,7 @@ class Telemetrylink(pulumi.CustomResource):
         __props__["description"] = description
         __props__["displayName"] = display_name
         __props__["enabled"] = enabled
+        __props__["labels"] = labels
         __props__["region"] = region
         __props__["resourceId"] = resource_id
         __props__["resourceType"] = resource_type
@@ -650,6 +691,14 @@ class Telemetrylink(pulumi.CustomResource):
         Whether the Telemetry Link is enabled or not.
         """
         return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
+        """
+        Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+        """
+        return pulumi.get(self, "labels")
 
     @_builtins.property
     @pulumi.getter

@@ -13,7 +13,9 @@ namespace Pulumi.Stackit.Outputs
     [OutputType]
     public sealed class SqlserverflexInstanceOptions
     {
+        [Obsolete(@"edition is deprecated and will be removed after February 2027.")]
         public readonly string? Edition;
+        [Obsolete(@"retention_days is deprecated and will be removed after February 2027. Use instead `RetentionDays` from root.")]
         public readonly int? RetentionDays;
 
         [OutputConstructor]
@@ -22,8 +24,12 @@ namespace Pulumi.Stackit.Outputs
 
             int? retentionDays)
         {
+#pragma warning disable CS0618
             Edition = edition;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             RetentionDays = retentionDays;
+#pragma warning restore CS0618
         }
     }
 }

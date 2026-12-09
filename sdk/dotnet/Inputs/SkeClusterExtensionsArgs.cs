@@ -28,6 +28,7 @@ namespace Pulumi.Stackit.Inputs
         /// A single argus block as defined below. This field is deprecated and will be removed 06 January 2026.
         /// </summary>
         [Input("argus")]
+        [Obsolete(@"Use observability instead.")]
         public Input<Inputs.SkeClusterExtensionsArgusArgs>? Argus { get; set; }
 
         /// <summary>

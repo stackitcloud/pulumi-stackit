@@ -169,6 +169,7 @@ namespace Pulumi.Stackit
         /// <summary>
         /// The IPv4 prefix of the network (CIDR).
         /// </summary>
+        [Obsolete(@"The API supports reading multiple prefixes. So using the attribute 'ipv4_prefixes` should be preferred. This attribute will be populated with the first element from the list")]
         public readonly string Ipv4Prefix;
         /// <summary>
         /// The IPv4 prefix length of the network.
@@ -193,6 +194,7 @@ namespace Pulumi.Stackit
         /// <summary>
         /// The IPv6 prefix of the network (CIDR).
         /// </summary>
+        [Obsolete(@"The API supports reading multiple prefixes. So using the attribute 'ipv6_prefixes` should be preferred. This attribute will be populated with the first element from the list")]
         public readonly string Ipv6Prefix;
         /// <summary>
         /// The IPv6 prefix length of the network.
@@ -295,13 +297,17 @@ namespace Pulumi.Stackit
             Id = id;
             Ipv4Gateway = ipv4Gateway;
             Ipv4Nameservers = ipv4Nameservers;
+#pragma warning disable CS0618
             Ipv4Prefix = ipv4Prefix;
+#pragma warning restore CS0618
             Ipv4PrefixLength = ipv4PrefixLength;
             Ipv4Prefixes = ipv4Prefixes;
             Ipv4VpcNetworkRangeId = ipv4VpcNetworkRangeId;
             Ipv6Gateway = ipv6Gateway;
             Ipv6Nameservers = ipv6Nameservers;
+#pragma warning disable CS0618
             Ipv6Prefix = ipv6Prefix;
+#pragma warning restore CS0618
             Ipv6PrefixLength = ipv6PrefixLength;
             Ipv6Prefixes = ipv6Prefixes;
             Ipv6VpcNetworkRangeId = ipv6VpcNetworkRangeId;

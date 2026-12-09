@@ -22,6 +22,7 @@ namespace Pulumi.Stackit
     public partial class PostgresflexUser : global::Pulumi.CustomResource
     {
         [Output("host")]
+        [Obsolete(@"host is deprecated and will be removed after February 2027. The host can be retrieved from the instance in `connection_info.write.host`.")]
         public Output<string> Host { get; private set; } = null!;
 
         /// <summary>
@@ -34,6 +35,7 @@ namespace Pulumi.Stackit
         public Output<string> Password { get; private set; } = null!;
 
         [Output("port")]
+        [Obsolete(@"port is deprecated and will be removed after February 2027. The port can be retrieved from the instance in `connection_info.write.port`.")]
         public Output<int> Port { get; private set; } = null!;
 
         /// <summary>
@@ -61,6 +63,7 @@ namespace Pulumi.Stackit
         public Output<ImmutableDictionary<string, string>?> RotateWhenChanged { get; private set; } = null!;
 
         [Output("uri")]
+        [Obsolete(@"uri is deprecated and will be removed after February 2027.")]
         public Output<string> Uri { get; private set; } = null!;
 
         /// <summary>
@@ -178,6 +181,7 @@ namespace Pulumi.Stackit
     public sealed class PostgresflexUserState : global::Pulumi.ResourceArgs
     {
         [Input("host")]
+        [Obsolete(@"host is deprecated and will be removed after February 2027. The host can be retrieved from the instance in `connection_info.write.host`.")]
         public Input<string>? Host { get; set; }
 
         /// <summary>
@@ -199,6 +203,7 @@ namespace Pulumi.Stackit
         }
 
         [Input("port")]
+        [Obsolete(@"port is deprecated and will be removed after February 2027. The port can be retrieved from the instance in `connection_info.write.port`.")]
         public Input<int>? Port { get; set; }
 
         /// <summary>

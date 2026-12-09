@@ -79,6 +79,7 @@ namespace Pulumi.Stackit
         /// The status of the TelemetryRouter destination, possible values: Possible values are: `Reconciling`, `Active`, `Deleting`.
         /// </summary>
         [Output("status")]
+        [Obsolete(@"status is deprecated and will be removed after February 2027.")]
         public Output<string> Status { get; private set; } = null!;
 
 
@@ -230,6 +231,7 @@ namespace Pulumi.Stackit
         /// The status of the TelemetryRouter destination, possible values: Possible values are: `Reconciling`, `Active`, `Deleting`.
         /// </summary>
         [Input("status")]
+        [Obsolete(@"status is deprecated and will be removed after February 2027.")]
         public Input<string>? Status { get; set; }
 
         public TelemetryrouterDestinationState()

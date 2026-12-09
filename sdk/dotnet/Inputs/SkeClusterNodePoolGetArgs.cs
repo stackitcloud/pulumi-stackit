@@ -100,16 +100,17 @@ namespace Pulumi.Stackit.Inputs
         /// This field is deprecated, use `OsVersionMin` to configure the version and `OsVersionUsed` to get the currently used version instead.
         /// </summary>
         [Input("osVersion")]
+        [Obsolete(@"Use `OsVersionMin` to configure the version and `OsVersionUsed` to get the currently used version instead. Setting a specific OS image version will cause errors during minor OS upgrades due to forced updates.")]
         public Input<string>? OsVersion { get; set; }
 
         /// <summary>
-        /// The minimum OS image version. This field will be used to set the minimum OS image version on creation/update of the cluster. If unset, the latest supported OS image version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes &amp; OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/). To get the current OS image version being used for the node pool, use the read-only `OsVersionUsed` field.
+        /// The minimum OS image version. This field will be used to set the minimum OS image version on creation/update of the cluster. If unset, the latest supported OS image version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes &amp; OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/). To get the current OS image version being used for the node pool, use the read-only `OsVersionUsed` field.
         /// </summary>
         [Input("osVersionMin")]
         public Input<string>? OsVersionMin { get; set; }
 
         /// <summary>
-        /// Full OS image version used. For example, if 3815.2 was set in `OsVersionMin`, this value may result to 3815.2.2. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes &amp; OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/).
+        /// Full OS image version used. For example, if 3815.2 was set in `OsVersionMin`, this value may result to 3815.2.2. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes &amp; OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/).
         /// </summary>
         [Input("osVersionUsed")]
         public Input<string>? OsVersionUsed { get; set; }

@@ -61,6 +61,10 @@ export interface GetTelemetrylinkResult {
      */
     readonly id: string;
     /**
+     * Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+     */
+    readonly labels: {[key: string]: string};
+    /**
      * STACKIT region name the resource is located in. If not defined, the provider region is used.
      */
     readonly region?: string;

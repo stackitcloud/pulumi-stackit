@@ -44,6 +44,8 @@ type Server struct {
 	AvailabilityZone pulumi.StringOutput `pulumi:"availabilityZone"`
 	// The boot volume for the server
 	BootVolume ServerBootVolumePtrOutput `pulumi:"bootVolume"`
+	// Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+	ConfigDrive pulumi.BoolOutput `pulumi:"configDrive"`
 	// Date-time when the server was created
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// The desired status of the server resource. Possible values are: `active`, `inactive`, `deallocated`.
@@ -118,6 +120,8 @@ type serverState struct {
 	AvailabilityZone *string `pulumi:"availabilityZone"`
 	// The boot volume for the server
 	BootVolume *ServerBootVolume `pulumi:"bootVolume"`
+	// Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+	ConfigDrive *bool `pulumi:"configDrive"`
 	// Date-time when the server was created
 	CreatedAt *string `pulumi:"createdAt"`
 	// The desired status of the server resource. Possible values are: `active`, `inactive`, `deallocated`.
@@ -157,6 +161,8 @@ type ServerState struct {
 	AvailabilityZone pulumi.StringPtrInput
 	// The boot volume for the server
 	BootVolume ServerBootVolumePtrInput
+	// Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+	ConfigDrive pulumi.BoolPtrInput
 	// Date-time when the server was created
 	CreatedAt pulumi.StringPtrInput
 	// The desired status of the server resource. Possible values are: `active`, `inactive`, `deallocated`.
@@ -206,6 +212,8 @@ type serverArgs struct {
 	AvailabilityZone *string `pulumi:"availabilityZone"`
 	// The boot volume for the server
 	BootVolume *ServerBootVolume `pulumi:"bootVolume"`
+	// Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+	ConfigDrive *bool `pulumi:"configDrive"`
 	// The desired status of the server resource. Possible values are: `active`, `inactive`, `deallocated`.
 	DesiredStatus *string `pulumi:"desiredStatus"`
 	// The image ID to be used for an ephemeral disk on the server.
@@ -238,6 +246,8 @@ type ServerArgs struct {
 	AvailabilityZone pulumi.StringPtrInput
 	// The boot volume for the server
 	BootVolume ServerBootVolumePtrInput
+	// Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+	ConfigDrive pulumi.BoolPtrInput
 	// The desired status of the server resource. Possible values are: `active`, `inactive`, `deallocated`.
 	DesiredStatus pulumi.StringPtrInput
 	// The image ID to be used for an ephemeral disk on the server.
@@ -365,6 +375,11 @@ func (o ServerOutput) AvailabilityZone() pulumi.StringOutput {
 // The boot volume for the server
 func (o ServerOutput) BootVolume() ServerBootVolumePtrOutput {
 	return o.ApplyT(func(v *Server) ServerBootVolumePtrOutput { return v.BootVolume }).(ServerBootVolumePtrOutput)
+}
+
+// Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+func (o ServerOutput) ConfigDrive() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Server) pulumi.BoolOutput { return v.ConfigDrive }).(pulumi.BoolOutput)
 }
 
 // Date-time when the server was created

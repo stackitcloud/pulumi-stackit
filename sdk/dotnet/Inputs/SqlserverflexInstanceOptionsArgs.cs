@@ -13,9 +13,11 @@ namespace Pulumi.Stackit.Inputs
     public sealed class SqlserverflexInstanceOptionsArgs : global::Pulumi.ResourceArgs
     {
         [Input("edition")]
+        [Obsolete(@"edition is deprecated and will be removed after February 2027.")]
         public Input<string>? Edition { get; set; }
 
         [Input("retentionDays")]
+        [Obsolete(@"retention_days is deprecated and will be removed after February 2027. Use instead `RetentionDays` from root.")]
         public Input<int>? RetentionDays { get; set; }
 
         public SqlserverflexInstanceOptionsArgs()

@@ -37,6 +37,8 @@ type Telemetrylink struct {
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
 	// Whether the Telemetry Link is enabled or not.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
+	// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+	Labels pulumi.StringMapOutput `pulumi:"labels"`
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// STACKIT project ID, folder ID, or organization ID associated with the Telemetry Link resource.
@@ -119,6 +121,8 @@ type telemetrylinkState struct {
 	DisplayName *string `pulumi:"displayName"`
 	// Whether the Telemetry Link is enabled or not.
 	Enabled *bool `pulumi:"enabled"`
+	// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+	Labels map[string]string `pulumi:"labels"`
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
 	Region *string `pulumi:"region"`
 	// STACKIT project ID, folder ID, or organization ID associated with the Telemetry Link resource.
@@ -149,6 +153,8 @@ type TelemetrylinkState struct {
 	DisplayName pulumi.StringPtrInput
 	// Whether the Telemetry Link is enabled or not.
 	Enabled pulumi.BoolPtrInput
+	// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+	Labels pulumi.StringMapInput
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
 	Region pulumi.StringPtrInput
 	// STACKIT project ID, folder ID, or organization ID associated with the Telemetry Link resource.
@@ -187,6 +193,8 @@ type telemetrylinkArgs struct {
 	DisplayName string `pulumi:"displayName"`
 	// Whether the Telemetry Link is enabled or not.
 	Enabled *bool `pulumi:"enabled"`
+	// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+	Labels map[string]string `pulumi:"labels"`
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
 	Region *string `pulumi:"region"`
 	// STACKIT project ID, folder ID, or organization ID associated with the Telemetry Link resource.
@@ -212,6 +220,8 @@ type TelemetrylinkArgs struct {
 	DisplayName pulumi.StringInput
 	// Whether the Telemetry Link is enabled or not.
 	Enabled pulumi.BoolPtrInput
+	// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+	Labels pulumi.StringMapInput
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
 	Region pulumi.StringPtrInput
 	// STACKIT project ID, folder ID, or organization ID associated with the Telemetry Link resource.
@@ -343,6 +353,11 @@ func (o TelemetrylinkOutput) DisplayName() pulumi.StringOutput {
 // Whether the Telemetry Link is enabled or not.
 func (o TelemetrylinkOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Telemetrylink) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+func (o TelemetrylinkOutput) Labels() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *Telemetrylink) pulumi.StringMapOutput { return v.Labels }).(pulumi.StringMapOutput)
 }
 
 // STACKIT region name the resource is located in. If not defined, the provider region is used.
