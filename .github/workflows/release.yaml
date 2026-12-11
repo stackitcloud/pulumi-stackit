@@ -30,6 +30,8 @@ jobs:
         uses: jaxxstorm/action-install-gh-release@b82b2052fdf822192f2119b7e289a6f63e668bc8 # tag=v4.0.0
         with:
           repo: pulumi/pulumictl
+      - name: Install pulumi
+        uses: pulumi/actions@8582a9e8cc630786854029b4e09281acd6794b58 # v6.6.1
       - name: Install Go Tools
         uses: $/.github/actions/gotools
         with:
